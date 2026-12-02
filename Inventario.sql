@@ -1,10 +1,5 @@
--- =====================================================================
---  Sistema de Gestión de Inventarios - Esquema y datos de prueba
---  ATENCIÓN: este script BORRA y vuelve a crear todas las tablas.
---  Ejecútalo solo en una base de desarrollo, nunca con datos reales.
--- =====================================================================
 
--- 1. Limpiar tablas si ya existen (en orden inverso por llaves foráneas)
+-- 1. Limpiar tablas si ya existen 
 DROP TABLE IF EXISTS detallemovimiento CASCADE;
 DROP TABLE IF EXISTS movimiento CASCADE;
 DROP TABLE IF EXISTS inventario CASCADE;
@@ -162,11 +157,3 @@ SELECT setval(pg_get_serial_sequence('inventario', 'id_inventario'), COALESCE(MA
 SELECT setval(pg_get_serial_sequence('movimiento', 'id_movimiento'), COALESCE(MAX(id_movimiento), 1)) FROM movimiento;
 SELECT setval(pg_get_serial_sequence('detallemovimiento', 'id_detallemovimiento'), COALESCE(MAX(id_detallemovimiento), 1)) FROM detallemovimiento;
 
--- 5. (Opcional) Verificar que el stock coincide con el historial: no debe devolver filas
--- SELECT i.id_producto, i.cantidad_actual,
---        COALESCE(SUM(CASE m.tipo_movimiento WHEN 'ENTRADA' THEN d.cantidad ELSE -d.cantidad END), 0) AS segun_historial
--- FROM inventario i
--- LEFT JOIN detallemovimiento d ON d.id_producto = i.id_producto
--- LEFT JOIN movimiento m ON m.id_movimiento = d.id_movimiento
--- GROUP BY i.id_producto, i.cantidad_actual
--- HAVING i.cantidad_actual <> COALESCE(SUM(CASE m.tipo_movimiento WHEN 'ENTRADA' THEN d.cantidad ELSE -d.cantidad END), 0);
