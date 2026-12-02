@@ -87,8 +87,7 @@
           "03hcfbj8x6kmzcsuhh9xb2ojk",
           "03hcfbj8x6kmzcsuhharkjwst",
           "03hcfbj8x6kmzcsuhhcyu7mgo",
-          "03hcfbj8x6kmzcsuhhfdumafs",
-          "03hcfbj8x6kmzcsuhhgir6oic"
+          "03hcfbj8x6kmzcsuhhfdumafs"
         ],
         "ui": {
           "x": 659.3333,
@@ -222,14 +221,6 @@
         "name": "valor_venta",
         "dataType": "DECIMAL(10,2)",
         "options": 8
-      },
-      "03hcfbj8x6kmzcsuhhgir6oic": {
-        "id": "03hcfbj8x6kmzcsuhhgir6oic",
-        "tableId": "03hcfbj8x17jaz9yaf9xkfx0p",
-        "name": "estado",
-        "dataType": "VARCHAR(20)",
-        "default": "'ACTIVO'",
-        "options": 0
       },
       "03hcfbj8x6kmzcsuhhklj48jx": {
         "id": "03hcfbj8x6kmzcsuhhklj48jx",
