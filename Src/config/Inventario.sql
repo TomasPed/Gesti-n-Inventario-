@@ -1,5 +1,5 @@
-
--- 1. Limpiar tablas si ya existen 
+-- Active: 1794439081807@@127.0.0.1@5432
+-- 1. Limpiar tablas si ya existen
 DROP TABLE IF EXISTS detallemovimiento CASCADE;
 DROP TABLE IF EXISTS movimiento CASCADE;
 DROP TABLE IF EXISTS inventario CASCADE;

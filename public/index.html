@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stockly — Gestión de Inventario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <aside class="sidebar" aria-label="Navegación principal">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">📦</div>
+      <div class="brand-name">stockly<span>.</span></div>
+    </div>
+
+    <div class="workspace-box">
+      <div class="workspace-info">
+        <div class="workspace-avatar">A</div>
+        <div class="workspace-title">Acme<br />Workspace</div>
+      </div>
+      <span class="muted-icon" aria-hidden="true">⌄</span>
+    </div>
+
+    <p class="nav-label">Espacio de trabajo</p>
+    <nav>
+      <ul class="nav-menu" id="nav-menu">
+        <li>
+          <button type="button" class="nav-item active" data-view="dashboard">
+            <span class="nav-item-left"><span aria-hidden="true">⊞</span> Dashboard</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-view="productos">
+            <span class="nav-item-left"><span aria-hidden="true">📦</span> Productos</span>
+            <span class="nav-badge" data-sync-sku>1.248</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-view="movimientos">
+            <span class="nav-item-left"><span aria-hidden="true">⇄</span> Movimientos</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-view="proveedores">
+            <span class="nav-item-left"><span aria-hidden="true">👥</span> Proveedores</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-view="reportes">
+            <span class="nav-item-left"><span aria-hidden="true">📊</span> Reportes</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <section class="pro-card" aria-label="Plan Stockly Pro">
+      <h4>✦ Más poder para tu negocio</h4>
+      <p>Descubre todo lo que puedes hacer con Stockly Pro.</p>
+      <a href="#pro" class="pro-link">Explorar plan Pro ↗</a>
+    </section>
+
+    <div class="sidebar-footer">
+      <ul class="nav-menu">
+        <li>
+          <button type="button" class="nav-item" data-action="ayuda">
+            <span class="nav-item-left"><span aria-hidden="true">❓</span> Centro de ayuda</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-action="configuracion">
+            <span class="nav-item-left"><span aria-hidden="true">⚙</span> Configuración</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="user-profile">
+        <div class="user-meta">
+          <div class="user-initials">MG</div>
+          <div>
+            <div class="user-name">María García</div>
+            <div class="user-role">Administradora</div>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" title="Cerrar sesión" aria-label="Cerrar sesión">↪</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="topbar-actions">
+        <label class="global-search" for="global-search-input">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="global-search-input" placeholder="Buscar en Stockly..." />
+          <span class="kbd-shortcut">⌘ K</span>
+        </label>
+        <button type="button" class="btn-outline">🏢 Sucursal central ⌄</button>
+        <button type="button" class="btn-primary" id="btn-abrir-modal">+ Nuevo producto</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="header-context">
+        <div class="breadcrumb" id="breadcrumb">Espacio de trabajo &gt; <span>Dashboard</span></div>
+        <div class="page-header">
+          <div>
+            <h1 id="hero-title">Una mirada a tu negocio</h1>
+            <p id="hero-subtitle">Toda la información que necesitas para tomar mejores decisiones.</p>
+          </div>
+          <div class="status-pill">
+            <span class="dot-green" aria-hidden="true"></span> Actualizado hace 2 min
+          </div>
+        </div>
+      </div>
+
+      <section class="kpi-grid" aria-label="Indicadores clave">
+        <article class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Total de SKU</span>
+            <div class="kpi-icon icon-indigo" aria-hidden="true">📦</div>
+          </div>
+          <div class="kpi-value" id="kpi-sku" data-sync-sku>1.248</div>
+          <div class="kpi-sub">
+            <span class="trend-badge">↗ +8,2 %</span> vs. mes anterior
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Valor del inventario</span>
+            <div class="kpi-icon icon-green" aria-hidden="true">💵</div>
+          </div>
+          <div class="kpi-value">$ 1.280.340.000 <small>COP</small></div>
+          <div class="kpi-sub">
+            <span class="trend-badge">↗ +12,4 %</span> vs. mes anterior
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Stock bajo</span>
+            <div class="kpi-icon icon-amber" aria-hidden="true">⚠</div>
+          </div>
+          <div class="kpi-value text-amber">24</div>
+          <div class="kpi-sub">Productos bajo el mínimo</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Agotados</span>
+            <div class="kpi-icon icon-red" aria-hidden="true">⊗</div>
+          </div>
+          <div class="kpi-value text-red">8</div>
+          <div class="kpi-sub">Productos sin existencias</div>
+        </article>
+      </section>
+
+      <!-- Vista: Dashboard -->
+      <section id="view-dashboard" class="view-section active">
+        <div class="alert-banner">
+          <h3>Resumen de tu inventario</h3>
+          <p>Tienes 24 productos con stock bajo y 8 agotados. Revisa tus existencias para mantener tu negocio en marcha.</p>
+          <button type="button" class="btn-outline" data-go-view="productos">Revisar stock bajo &gt;</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title">Todos los productos</h2>
+              <span class="count-pill" data-sync-sku>1.248</span>
+            </div>
+            <span class="panel-meta">🕒 Última actualización: hoy, 10:42</span>
+          </div>
+          <div class="filter-bar" data-filter-bar></div>
+          <div class="table-responsive" id="tabla-dashboard-wrap"></div>
+        </div>
+      </section>
+
+      <!-- Vista: Productos -->
+      <section id="view-productos" class="view-section">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title">Todos los productos</h2>
+              <span class="count-pill" data-sync-sku>1.248</span>
+            </div>
+            <span class="panel-meta">🕒 Última actualización: hoy, 10:42</span>
+          </div>
+          <div class="filter-bar" data-filter-bar></div>
+          <div class="table-responsive" id="tabla-productos-wrap"></div>
+        </div>
+      </section>
+
+      <!-- Vista: Movimientos -->
+      <section id="view-movimientos" class="view-section">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Movimientos recientes</h2>
+            <button type="button" class="btn-outline" data-export-csv>⬇ Exportar inventario</button>
+          </div>
+          <div id="lista-movimientos"></div>
+        </div>
+      </section>
+
+      <!-- Vista: Proveedores -->
+      <section id="view-proveedores" class="view-section">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title">Directorio de proveedores</h2>
+              <span class="count-pill">4 contactos</span>
+            </div>
+          </div>
+          <div id="lista-proveedores"></div>
+        </div>
+      </section>
+
+      <!-- Vista: Reportes -->
+      <section id="view-reportes" class="view-section">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Distribución del inventario</h2>
+              <p class="panel-subtitle">Valor de los productos de demostración por categoría</p>
+            </div>
+            <button type="button" class="btn-outline" data-export-csv>⬇ Descargar reporte</button>
+          </div>
+          <div class="report-body" id="lista-reportes"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Nuevo Producto -->
+  <div class="modal-backdrop" id="modal-producto" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-card">
+      <h3 id="modal-titulo">Nuevo producto</h3>
+      <form id="form-nuevo-producto">
+        <div class="form-field">
+          <label for="inp-nombre">Nombre del producto</label>
+          <input type="text" id="inp-nombre" placeholder="Ej. Webcam Logitech C920" required />
+        </div>
+        <div class="form-field">
+          <label for="inp-sku">SKU</label>
+          <input type="text" id="inp-sku" placeholder="Ej. PER-007" required />
+        </div>
+        <div class="form-field">
+          <label for="inp-categoria">Categoría</label>
+          <select id="inp-categoria">
+            <option value="Periféricos">Periféricos</option>
+            <option value="Monitores">Monitores</option>
+            <option value="Accesorios">Accesorios</option>
+            <option value="Audio">Audio</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="inp-stock">Stock inicial (uds.)</label>
+          <input type="number" id="inp-stock" min="0" value="15" required />
+        </div>
+        <div class="form-field">
+          <label for="inp-precio">Precio unitario (COP)</label>
+          <input type="number" id="inp-precio" min="0" value="320000" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="btn-cerrar-modal">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar producto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
